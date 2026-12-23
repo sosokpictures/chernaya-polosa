@@ -1,1 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чёрная полоса | Независимое издание</title>
+<meta name="description" content="Независимое расследование обстоятельств автомобильной аварии Богдана.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
+:root {
+  --bg: #101010;
+  --panel: #171717;
+  --text: #e8e5df;
+  --muted: #92908b;
+  --red: #a52c32;
+  --line: #303030;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1080px, 90%);
+  margin: auto;
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 0;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.logo {
+  padding: 28px 0 23px;
+  text-align: center;
+}
+
+.logo h1 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 7vw, 65px);
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.logo h1 span { color: var(--red); }
+
+.logo p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: #bdbab4;
+}
+
+nav a:hover { color: #d65b60; }
+
+.breaking {
+  margin: 35px 0;
+  padding: 11px 15px;
+  border-left: 3px solid var(--red);
+  background: #1b1717;
+  font-size: 12px;
+  color: #c9c4bd;
+}
+
+.breaking strong {
+  color: #d85b61;
+  margin-right: 10px;
+}
+
+.hero {
+  padding: 35px 0 55px;
+}
+
+.category {
+  color: #c35459;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hero h2 {
+  max-width: 850px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 6vw, 66px);
+  line-height: 1.13;
+  margin: 20px 0;
+  font-weight: 600;
+}
+
+.hero h2 span { color: #b63a40; }
+
+.lead {
+  max-width: 700px;
+  color: #aaa69f;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.meta {
+  margin-top: 25px;
+  color: #77746e;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.main-image {
+  margin: 35px 0 12px;
+  height: 390px;
+  background:
+    linear-gradient(0deg, rgba(0,0,0,.7), transparent),
+    linear-gradient(135deg, #292929, #111 60%, #382020);
+  display: flex;
+  align-items: end;
+  padding: 25px;
+  color: #c4bcb5;
+  font-size: 12px;
+  border: 1px solid #333;
+}
+
+.image-note {
+  color: #666;
+  font-size: 10px;
+}
+
+section {
+  padding: 48px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin: 0 0 22px;
+}
+
+.section-title span { color: var(--red); }
+
+.article {
+  max-width: 760px;
+  color: #c0bdb6;
+  font-size: 15px;
+}
+
+.article p { margin: 0 0 18px; }
+
+.quote {
+  border-left: 2px solid var(--red);
+  padding: 15px 22px;
+  margin: 28px 0;
+  background: var(--panel);
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  color: #ded8ce;
+}
+
+.person-card {
+  background: var(--panel);
+  padding: 25px;
+  border: 1px solid var(--line);
+  margin-top: 20px;
+}
+
+.person-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+
+.person-card p {
+  color: #aaa69f;
+  font-size: 14px;
+  margin: 0;
+}
+
+.friend {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.friend h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.friend p {
+  color: #aaa69f;
+  font-size: 14px;
+  margin: 0;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 35px 0;
+  text-align: center;
+  color: #77746e;
+  font-size: 11px;
+}
+
+footer strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  color: #c5bdb4;
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.disclaimer {
+  max-width: 650px;
+  margin: 20px auto 0;
+  font-size: 10px;
+  color: #666;
+}
+
+@media(max-width:600px) {
+  nav {
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 10px;
+  }
+  .topline { font-size: 9px; }
+  .main-image { height: 230px; }
+  section { padding: 35px 0; }
+  .lead { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <div class="topline">
+      <span>Независимое издание</span>
+      <span>Архив расследований</span>
+    </div>
+
+    <div class="logo">
+      <h1>ЧЁРНАЯ <span>ПОЛОСА</span></h1>
+      <p>За пределами официальной версии</p>
+    </div>
+
+    <nav>
+      <a href="#investigation">РАССЛЕДОВАНИЕ</a>
+      <a href="#family">СЕМЬЯ</a>
+      <a href="#friends">ВОСПОМИНАНИЯ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="breaking">
+    <strong>РАССЛЕДОВАНИЕ</strong>
+    Обстоятельства происшествия остаются предметом вопросов.
+  </div>
+
+  <article class="hero" id="investigation">
+    <div class="category">Главный материал / Происшествия</div>
+
+    <h2>Богдан погиб. Что на самом деле произошло в ту ночь?</h2>
+
+    <p class="lead">
+      Официальные источники сообщают о стабильном состоянии
+      пострадавшего, однако полученные нашей редакцией сведения
+      рисуют совершенно иную картину произошедшего.
+    </p>
+
+    <div class="meta">
+      Редакция «Чёрная полоса» · 24 декабря · Расследование
+    </div>
+
+    <div class="main-image">
+      <div>МЕСТО ДЛЯ ГЛАВНОЙ ФОТОГРАФИИ</div>
+    </div>
+    <div class="image-note">
+      Фотография с места происшествия
+    </div>
+  </article>
+
+  <section>
+    <h2 class="section-title">Две версии <span>одной истории</span></h2>
+    <div class="article">
+      <p>
+        После автомобильной аварии появились две противоречивые
+        версии произошедшего.
+      </p>
+      <p>
+        Согласно официальным сообщениям, Богдан находится в коме,
+        его состояние оценивается как стабильное.
+      </p>
+      <p>
+        Однако источники, передавшие информацию нашей редакции,
+        утверждают обратное. По их версии, Богдан погиб в результате
+        аварии, а обстоятельства его смерти намеренно скрываются.
+      </p>
+      <div class="quote">
+        «Почему общественности рассказывают только одну сторону
+        произошедшего?»
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Человек, который <span>остался в тени</span></h2>
+    <div class="article">
+      <p>
+        По сведениям источников, в обстоятельствах происшествия
+        может фигурировать человек, имеющий отношение к отцу Богдана.
+      </p>
+      <p>
+        Его возможная причастность к произошедшему пока не получила
+        независимого подтверждения. Редакция продолжает изучать
+        поступившую информацию.
+      </p>
+    </div>
+  </section>
+
+  <section id="family">
+    <h2 class="section-title">Семья после <span>происшествия</span></h2>
+    <div class="article">
+      <p>
+        Произошедшее оставило близких Богдана в тяжёлом положении.
+        Семья пока не готова открыто говорить о случившемся.
+      </p>
+    </div>
+
+    <div class="person-card">
+      <h3>Мать Богдана</h3>
+      <p>
+        [Здесь будет рассказ о состоянии матери, её переживаниях
+        и отказе давать показания.]
+      </p>
+    </div>
+
+    <div class="person-card">
+      <h3>Другие родственники</h3>
+      <p>
+        [Здесь будет информация о других членах семьи.]
+      </p>
+    </div>
+  </section>
+
+  <section id="friends">
+    <h2 class="section-title">Каким его <span>запомнили</span></h2>
+
+    <div class="article">
+      <p>
+        Мы поговорили с людьми, которые знали Богдана лично.
+        Они рассказали о человеке, которого потеряли, и о том,
+        как изменилась их жизнь после произошедшего.
+      </p>
+    </div>
+
+    <div class="friend">
+      <h3>Друг №1</h3>
+      <p>[Здесь будет его воспоминание о Богдане.]</p>
+    </div>
+
+    <div class="friend">
+      <h3>Друг №2</h3>
+      <p>[Здесь будет его воспоминание о Богдане.]</p>
+    </div>
+
+    <div class="friend">
+      <h3>Друг №3</h3>
+      <p>[Здесь будет его воспоминание о Богдане.]</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>ЧЁРНАЯ ПОЛОСА</strong>
+    Независимое издание. Архив расследований.
+    <div class="disclaimer">
+      Вымышленное издание и сюжетные материалы являются частью
+      художественного проекта.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
